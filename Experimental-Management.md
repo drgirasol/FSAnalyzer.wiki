@@ -1,11 +1,12 @@
 # Input
 FSAnalyzer uses FSA files to extract peak profiles. These profiles subsequently can be used to extract information for phylogenetics or population genetics.
 # Settings
-FSAnalyzer uses settings that are derived from the structure of the FSA file (i.e. there is one channel with information from the size standard and there are 4 other channels with data for "FAM", "VIC", "NED" and "PET") and settings that are specific to the analysis.
+FSAnalyzer uses settings that are derived from the structure of the FSA file (i.e. each file contains data from a specific sample; there is one channel with information from the size standard and there are 4 other channels with data for "FAM", "VIC", "NED" and "PET") and settings that are specific to the analysis only.
 ## FSA Settings
-1. Data acquisition
+1. Sample (data acquisition)
+    1. Unique id
     1. Date and Time DEFAULT: FSA injection time (?)
-    1. Sample name (e.g. taxon) DEFAULT: filename(.fsa)
+    1. Name (e.g. taxon) DEFAULT: filename(.fsa)
     1. Population (for SSR) DEFAULT: dPop
     1. Region (for SSR) DEFAULT: dReg
     1. Notes (e.g. PCR product wasn't purified)
