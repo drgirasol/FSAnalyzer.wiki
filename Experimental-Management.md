@@ -19,7 +19,7 @@ FSAnalyzer uses settings that are derived from the structure of the FSA file (i.
         1. Unique ID [sD0, sD1, ...]
         1. Name (e.g. LIZ-500, LIZ-1200)
         1. Sizes of the standard fragments DEFAULT: LIZ-500 fragments
-        1. note: user chooses size standard in dropdown menu, not by selecting a configuration file. At program start, the configuration folder is checked for size standard definitions and loaded. If none are available user may choose a file. Definition file: "Name: fragSize1, fragSize2, ..."
+        1. note: user chooses size standard in dropdown menu, not by selecting a configuration file. At program start, the configuration folder is checked for size standard definitions. They are loaded and can be selected. If none are available user may choose a file. Definition file: "Name: fragSize1, fragSize2, ..."
     1. Fluorescent dye(s) 
         1. Unique ID [fD0, fD1, ...]
         1. Dye name DEFAULT [FAM, VIC, NED, PET] (alternatives YAKYE, ATTO550, ATTO565, etc.)
