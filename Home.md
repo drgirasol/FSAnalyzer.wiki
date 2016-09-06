@@ -2,6 +2,12 @@ Welcome to the FSAnalyzer wiki!
 
 # Peak Detection
 
+## Matlab Functions
+
+this and that...
+
+## Procedure
+
 1. detect all peaks above 150 RFU
     * (old) maximum dist between peaks, peak prominence and threshold are adjusted
     * (old) the highest peak is removed if it is "far enough" away from the median of the other peaks
