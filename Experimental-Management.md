@@ -7,6 +7,7 @@ FSAnalyzer uses settings that are derived from the structure of the FSA file (i.
     1. Sizes of the standard fragments
 1. Channel and name of the fluorescent dye (e.g. FAM, VIC or YAKYE, NED or ATTO550, PET or ATTO565, etc.)
     1. Name of the locus / marker
+
 ## Analysis Settings
 1. FSA Data file(s)
     1. do analysis (boolean)
