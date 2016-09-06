@@ -3,7 +3,7 @@ FSAnalyzer uses FSA files to extract peak profiles. These profiles subsequently 
 # Settings
 FSAnalyzer uses settings that are derived from the structure of the FSA file (i.e. each file contains data from a specific sample; there is one channel with information from the size standard and there are 4 other channels with data for "FAM", "VIC", "NED" and "PET") and settings that are specific to the analysis only.
 ## FSA Settings
-1. Sample (data acquisition)
+1. Sample definition
     1. Unique ID
     1. Filename.fsa
     1. Date and Time DEFAULT: FSA injection time (?)
@@ -22,8 +22,8 @@ FSAnalyzer uses settings that are derived from the structure of the FSA file (i.
         1. note: user chooses size standard in dropdown menu, not by selecting a configuration file. At program start, the configuration folder is checked for size standard definitions and loaded. If none are available user may choose a file. Definition file: "Name: fragSize1, fragSize2, ..."
     1. Fluorescent dye(s) 
         1. Unique ID [fD0, fD1, ...]
-        1. Dye name (e.g. FAM, VIC or YAKYE, NED or ATTO550, PET or ATTO565, etc.)
-        1. Locus / Marker name
+        1. Dye name DEFAULT [FAM, VIC, NED, PET] (alternatives YAKYE, ATTO550, ATTO565, etc.)
+        1. Locus / Marker name DEFAULT = Dye name
 
 ## Analysis Settings
 1. FSA Data file(s) [linked to sample by unique ID]
