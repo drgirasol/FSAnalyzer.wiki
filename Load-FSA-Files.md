@@ -1,4 +1,4 @@
-## Matlab Functions
+### Matlab Functions
 <br>
 <br>
 http://de.mathworks.com/help/matlab/ref/fopen.html<br>
@@ -83,4 +83,4 @@ https://en.wikipedia.org/wiki/Bitwise_operation#Bit_shifts<br>
 Converts an array *X* of numbers in any form. (however it's not rational to use arrays in other form than 2^n)<br>
 <br>
 <br>
-# Procedure
+## Procedure
