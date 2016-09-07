@@ -37,6 +37,7 @@ The DirEntry Structure is shown schematically below.<br><br>
 The directory is located at the offset specified in the header, and consists of an array of directory entries. <br>
 ![](http://puu.sh/r2E2D/778f8e7416.png)
 <br><br>
+### Data<br>
 Each 28-byte entry consists of the following fields: <br>
 **Name** (SInt32 name; // tag name)<br>
 The name field is defined as an integer but this field should be treated as an array of four 8-bit ASCII characters. Use printable ASCII characters in the range 0x21 to 0x7E, and it is appropriate to use an mnemonic abbreviation that is descriptive of the data item.<br><br>
@@ -142,3 +143,8 @@ Converts an array *X* of numbers in any form. (however it's not rational to use 
 <br>
 <br>
 ## Procedure
+1. Read file contents
+    * Open file and read content of file in binaries
+2. Verify file format ('ABIF') and extract version number of processing machine
+3. Extract dataoffset for directories
+4. Read and save necessary data from FSA-File (dyedata, dyenames, data size)
