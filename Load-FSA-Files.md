@@ -1,3 +1,35 @@
+## ABIF File Format (*.ab1 *.fsa)
+https://drive.google.com/open?id=0B1c6Mw2d0xiIa2dwejYzaGFqaDA<br><br>
+The ab1 file is a file type produced by Data Collection software generating sequencing data, with the extension ".ab1". The fsa file is a file type produced by Data Collection software generating fragment analysis data, with the extension ".fsa". Both the ab1 and fsa files use the ABIF file format.<br> <br>
+The ABIF file format specifies the general rules on how the file is constructed, and therefore the rules on how it can be read. Elements of data stored in the file are associated with tags, which are analogous to the keys in a (key, value) mapping.<br><br>
+The ABIF file format by itself does not specify the schema for the ab1 and fsa files, i.e. which tags are written and when. These schema are specific to the instrument and software version which created the file.<br><br>
+The ABIF file format is a binary file format for storing data. Elements of data stored in the file are associated with tags, which are analogous to the keys in a (key, value) mapping.<br><br>
+The ABIF format can accommodate a moderate number (<1000) of heterogeneous data items. A data item can be a scalar value or an array. The basic data types are 8, 16, and 32 bit integers, 32 bit floating-point values, and ASCII characters. There are also two compound data types: date and time. The data type of each item is identified by an element type code.<br><br>
+Each data item is uniquely identified (tagged) within a file by a tag name and a tag number. The tag name and tag number are stored internally as 32-bit integers; the tag name is intended to be defined as a string of four 8-bit ASCII characters stored in big-endian order. For example, the tag named ABCD is represented by the hex value 0x41424344. The ABIF format also includes a directory of all the tagged data elements that are contained in a particular file.<br><br>
+## Detailed structure of the ABIF file
+The file consists of three logical parts:<br>
+    * Header<br>
+    * Directory<br>
+    * Data<br>
+
+### Header
+The header area is a 128-byte area at the beginning of the file.<br>
+    * File Signature - The first four bytes of the file are the ASCII codes for A, B, I, F. <br>
+Your implementations should check these bytes to verify that a file's format is ABIF. <br>
+    * Version Number - The next two bytes comprise a 16-bit integer corresponding to the version number of
+the format. <br>
+    ![](http://puu.sh/r2DNS/b1ace9ccd6.png)* Directory entry structure - The next 28 bytes comprise a single directory entry structure that points to the directory. <br>
+A directory entry is a packed structure (no padding bytes) of the following form:<br>
+``struct DirEntry{``<br>
+``SInt32 name; //tag name``<br>
+``SInt32 number; //tag number``<br>
+``SInt16 elementtype; //element type code``<br>
+``SInt16 elementsize; //size in bytes of one element``<br>
+``SInt32 numelements; //number of elements in item``<br>
+``SInt32 datasize; //size in bytes of item``<br>
+``SInt32 dataoffset; //item's data, or offset in file``<br>
+``SInt32 datahandle; //reserved``<br>
+``}``<br>
 ## Matlab Functions
 <br>
 <br>
