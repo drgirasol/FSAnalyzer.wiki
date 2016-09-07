@@ -97,7 +97,7 @@ Returns the IEEE® arithmetic representation for positive infinity. Infinity val
     * The minimum amount of datapoints that must lay between two different peaks on the x-axis
 3. Detection of all peaks
     * Basis threshold of 150 RFU is used, this is a fixed value.
-    * grouping range according to calculated value for each file seperately is applied <br>``gRange = (locs(n)-locs(1)) / ladderfragmentsize(n) - ladderfragmentsize(1)``
+    * grouping range according to calculated value for each file seperately is applied <br>``gRange = (locs(n)-locs(1)) / (ladderfragmentsize(n) - ladderfragmentsize(1))``
 4. Check for quality of signal
     * Difference between the sum of all peaks, and the sum of all peaks except the strongest is calculated
     * Percentual difference of both values is calculated, if the value is higher than 5 % the strongest peak will be removed
