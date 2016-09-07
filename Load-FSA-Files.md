@@ -18,7 +18,7 @@ The header area is a 128-byte area at the beginning of the file.<br>
 Your implementations should check these bytes to verify that a file's format is ABIF. <br>
     * Version Number - The next two bytes comprise a 16-bit integer corresponding to the version number of
 the format. <br>
-    ![](http://puu.sh/r2DNS/b1ace9ccd6.png)* Directory entry structure - The next 28 bytes comprise a single directory entry structure that points to the directory. <br>
+    * Directory entry structure - The next 28 bytes comprise a single directory entry structure that points to the directory. <br>
 A directory entry is a packed structure (no padding bytes) of the following form:<br>
 ``struct DirEntry{``<br>
 ``SInt32 name; //tag name``<br>
@@ -29,7 +29,33 @@ A directory entry is a packed structure (no padding bytes) of the following form
 ``SInt32 datasize; //size in bytes of item``<br>
 ``SInt32 dataoffset; //item's data, or offset in file``<br>
 ``SInt32 datahandle; //reserved``<br>
-``}``<br>
+``}``<br><br>
+The DirEntry Structure is shown schematically below.<br><br>
+![](http://puu.sh/r2DNS/b1ace9ccd6.png)
+
+### Directory
+The directory is located at the offset specified in the header, and consists of an array of directory entries. <br>
+![](http://puu.sh/r2E2D/778f8e7416.png)
+<br><br>
+Each 28-byte entry consists of the following fields: <br>
+**Name** (SInt32 name; // tag name)<br>
+The name field is defined as an integer but this field should be treated as an array of four 8-bit ASCII characters. Use printable ASCII characters in the range 0x21 to 0x7E, and it is appropriate to use an mnemonic abbreviation that is descriptive of the data item.<br><br>
+**Tag number** (SInt32 number; // tag number)<br>
+The tag number field can be any signed 32-bit integer, but it is customary to use positive values only, beginning with 1. It is also customary to use values less than 1000. <br><br>
+**Element type** (SInt16 elementtype; // element type code)<br>
+The elementtype indicates the type of data contained in the data item.<br><br>
+**Element size** (SInt16 elementsize; // size in bytes of one element)<br>
+For all supported data types, the elementsize field is redundant, since the element size for each type is uniquely defined by the specification. <br>
+Implementations should neither make this field available to client software nor allow client software to set this value. <br><br>
+**Number of elements** (SInt32 numelements; // number of elements in item)<br>
+The numelements field gives the number of elements in the data item. Note that for the string types, an "element" is an individual character, not the string itself.<br><br>
+**Item's size** (SInt32 datasize; // size in bytes of item)<br>
+The datasize field gives the number of bytes in the data item.<br><br>
+**Offset to item's location** (SInt32 dataoffset; // item's data, or offset infile)<br>
+For data items of size greater than 4 bytes, the dataoffset field contains the offset to the data in the file. Otherwise the dataoffset field contains the data item itself. In this case, the data bytes are stored beginning at the high-order byte of the 32-bit field.<br><br>
+**Data handle** (SInt32 datahandle; // reserved)<br>
+Your implementation should ignore the datahandle field on input.<br>
+<br><br>
 ## Matlab Functions
 <br>
 <br>
