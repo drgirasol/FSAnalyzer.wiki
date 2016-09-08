@@ -1,4 +1,4 @@
-![](https://lh3.googleusercontent.com/XpcxWyDvfLfj7XTlzVzU77fg3HTPGPhOMruc2tSFXueRyS_dHlK0mOKTPJgevIYaaHEvE-gVGR9nTrs=w956-h967-rw)
+![](http://oi66.tinypic.com/25a4xer.jpg)
 
 ## Features
 1. Settings
