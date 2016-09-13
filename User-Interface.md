@@ -38,3 +38,33 @@
 ## Guide
 
 ## Troubleshooting
+### Marker channel Data
+There have been more or less peaks detected than required 
+How can one decide what peak is the right one? <br>
+In preanalysis after detection of peaks the (perfect) distance relation is calculated depending on selected SizeStandard.
+<br>**``for n=SizeStandardFragmentCount:-1:1``**<br>**`` relativeDist(n) = ( SizeStandardFragment(n) - SizeStandardFragment(n-1) ) / biggestSizeStandardFragment``**<br>
+The distance relation between every detected peak, starting from the left (biggest fragment, and assumed to be of high quality over a high amount of experiments) and the peaks which are closer to the perfect distance are tagged with the correspondingly label
+![](http://oi66.tinypic.com/2v2infl.jpg) <br>
+In some rare occasions more peaks been detected, but haven't been tagged, the user must deactivate them.
+![](http://oi65.tinypic.com/153yano.jpg) <br>
+In this case two peaks are close to each other and only one has a tag. In this case the user must decide which of the peaks is the right one. The black bars are the same length and the distance between the 3 fragments (420 bp, 440 bp, 460 bp) must be the same, 20 bp, too. So it is clearly the tagging algorithm has choosen the wrong peak, and the user has to correct the data.
+
+### Dye channel Data
+![](http://oi68.tinypic.com/25g9zj5.jpg) <br>
+Above, many peaks are found in the noisy low RFU zone of data, this can be fixed by adjusting threshold to a higher value as can be seen below.<br<
+![](http://oi64.tinypic.com/2pplu36.jpg) <br>
+The magnification shows 2 peaks at the base of a much higher peak. These are false detected peaks and must be removed before running an analysis.
+
+### General
+<br><br>
+**[Dye Blobs](http://projects.nfstc.org/pdi/Subject06/pdi_s06_m02_03_a.htm)**<br><br>
+![](http://projects.nfstc.org/pdi/Subject06/images/pdi_s06_m02_03_a.png)<br>
+Disassociated primer dyes, more commonly referred to as dye blobs, are fairly common in STR analysis. While it isn’t entirely understood why dye blobs occur, evidence suggests that the fluorescent dye tags attached to the primers begin to break down over time. Disassociated primer dyes can show up in the sample analysis range and can mask true data. Dye blobs are usually wider than real peaks and are typically only seen in one color. By following the manufacturer’s specifications for storage of amplification kits, problems with disassociated primer dyes can be avoided.<br>
+<br><br>
+**[Spikes](http://projects.nfstc.org/pdi/Subject06/pdi_s06_m02_03_b.htm)**<br><br>
+![](http://oi67.tinypic.com/35aolxs.jpg)<br>
+Spikes are narrow peaks usually attributed to fluctuation in voltage or the presence of minute air bubbles in the capillary. Spikes can also be caused by crystals in the polymer and/or fluorescent material in the polymer or formamide. Spikes, unlike other artifacts, are generally seen in the same position in all colors. However, it is possible to detect spikes in a single color. If detected, they must be removed by the user.<br>
+<br><br>
+**[Noise](http://projects.nfstc.org/pdi/Subject06/pdi_s06_m02_03_c.htm)**<br>
+![](http://projects.nfstc.org/pdi/Subject06/images/pdi_s06_m02_03_c.png)<br>
+Analysts may confuse actual alleles with noise and vice versa; they should be familiar with the signal-to-noise ratio of the instrument and/or the specific data. Noise is not reproducible; one way to differentiate alleles from noise is to rerun the sample.<br>
