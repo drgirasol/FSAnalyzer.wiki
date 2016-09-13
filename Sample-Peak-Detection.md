@@ -1,7 +1,7 @@
 ## Matlab Functions
 <br>
 <br>
-http://de.mathworks.com/help/signal/ref/findpeaks.html<br>
+[findpeaks](http://de.mathworks.com/help/signal/ref/findpeaks.html)<br>
 **``[pks,locs,w,p] = findpeaks(data)``**<br>
 "Find Local Maxima"<br>
 <br>
@@ -24,7 +24,7 @@ Used arguments:<br>
 *'MinPeakProminence'* aka minimum height of a peak to be detected<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/size.html<br>
+[size](http://de.mathworks.com/help/matlab/ref/size.html)<br>
 **``m = size(X,dim)``**<br>
 "Array dimensions"<br>
 d = size(X) <br>
@@ -34,7 +34,7 @@ Returns the sizes of each dimension of array X in a vector, d, with ndims(X) ele
 (_) = size(_,dim)<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/isempty.html<br>
+[isempty](http://de.mathworks.com/help/matlab/ref/isempty.html)<br>
 **``TF = isempty(A)``**<br>
 "Determine whether array is empty"<br>
 TF = isempty(A) <br>
