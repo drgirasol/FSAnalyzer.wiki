@@ -1,5 +1,4 @@
-## ABIF File Format (*.ab1 *.fsa)
-https://drive.google.com/open?id=0B1c6Mw2d0xiIa2dwejYzaGFqaDA<br><br>
+## **[ABIF File Format (*.ab1 *.fsa)](https://drive.google.com/open?id=0B1c6Mw2d0xiIa2dwejYzaGFqaDA)**
 The ab1 file is a file type produced by Data Collection software generating sequencing data, with the extension ".ab1". The fsa file is a file type produced by Data Collection software generating fragment analysis data, with the extension ".fsa". Both the ab1 and fsa files use the ABIF file format.<br> <br>
 The ABIF file format specifies the general rules on how the file is constructed, and therefore the rules on how it can be read. Elements of data stored in the file are associated with tags, which are analogous to the keys in a (key, value) mapping.<br><br>
 The ABIF file format by itself does not specify the schema for the ab1 and fsa files, i.e. which tags are written and when. These schema are specific to the instrument and software version which created the file.<br><br>
@@ -59,8 +58,7 @@ Your implementation should ignore the datahandle field on input.<br>
 <br><br>
 ## Matlab Functions
 <br>
-<br>
-http://de.mathworks.com/help/matlab/ref/fopen.html<br>
+[fopen](http://de.mathworks.com/help/matlab/ref/fopen.html)<br>
 **``fileID = fopen(filename)``**<br>
 "Open file, or obtain information about open files"<br>
 fileID = fopen(filename) <br>
@@ -68,14 +66,14 @@ Opens the file, filename, for binary read access, and returns an integer file id
 If fopen cannot open the file, then fileID is -1.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/fclose.html<br>
+[fclose](http://de.mathworks.com/help/matlab/ref/fclose.html)<br>
 **``fclose(fileID)``**<br>
 "Close one or all open files"<br>
 fclose(fileID) <br>
 Closes an open file. fileID is an integer file identifier obtained from fopen.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/fread.html<br>
+[fread](http://de.mathworks.com/help/matlab/ref/fread.html)<br>
 **``A = fread(fileID,machinefmt,precision)``**<br>
 "Read data from binary file"<br>
 A = fread(fileID) <br>
@@ -83,42 +81,42 @@ Reads data from an open binary file into column vector A and positions the file 
 _ = fread(_____,machinefmt) <br>
 Additionally specifies the order for reading bytes or bits in the file.<br>
 Used parameter:<br>
-'b' > "Big-endian ordering" https://en.wikipedia.org/wiki/Endianness <br>
+'b' > [Big-endian ordering](https://en.wikipedia.org/wiki/Endianness)  <br>
 _ = fread(____,____,precision) <br>
 Interprets values in the file according to the form and size described by precision.<br>
 Used parameter:<br>
 'ubit1' > Integers, unsigned "ubitn" 1 ≤ n ≤ 64<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/double.html<br>
+[double](http://de.mathworks.com/help/matlab/ref/double.html)<br>
 **``double(x)``**<br>
 "Convert to double precision"<br>
 double(x) <br>
 Returns the double-precision value for X. If X is already a double-precision array, double has no effect.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/char.html<br>
+[char](http://de.mathworks.com/help/matlab/ref/char.html)<br>
 **``S = char(A)``**<br>
 "Convert to character array"<br>
 S = char(A) <br>
 Converts array A into a character array, if A is a numeric array, then char converts numbers into characters. Valid numeric values range from 0 to 65535 and correspond to Unicode® code units. Values from 0 to 127 also correspond to 7-bit ASCII characters.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/strcmp.html<br>
+[strcmp](http://de.mathworks.com/help/matlab/ref/strcmp.html)<br>
 **``tf = strcmp(s1,s2)``**<br>
 "Compare strings"<br>
 tf = strcmp(s1,s2) <br>
 Compares s1 and s2 and returns 1 (true) if the two are identical. Otherwise, strcmp returns 0 (false). Text is considered identical if the size and content of each are the same. The return result, tf, is of data type logical.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/uint16.html<br>
+[uint16](http://de.mathworks.com/help/matlab/ref/uint16.html)<br>
 **``intArray = uint16(array)``**<br>
 "Convert to 16-bit unsigned integer"<br>
 intArray = uint16(array) <br>
 Converts the elements of an array into unsigned 16-bit (2-byte) integers of class uint16.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/typecast.html<br>
+[typecast](http://de.mathworks.com/help/matlab/ref/typecast.html)<br>
 **``Y = typecast(X, type)``**<br>
 "Convert data types without changing underlying data"<br>
 Y = typecast(X, type) <br>
@@ -127,15 +125,15 @@ Used parameter:<br>
 'uint16' > unsigned 16-bit integer<br>
 <br>
 <br>
-http://de.mathworks.com/help/nnet/ref/numelements.html<br>
+[numelements](http://de.mathworks.com/help/nnet/ref/numelements.html)<br>
 **``numelements(x)``**<br>
 "Number of elements in neural network data"<br>
 numelements(x) takes neural network data x in matrix or cell array form, and returns the number of elements in each signal.<br>
 <br>
 <br>
 -
-Since all in-built functions in matlab for converting bytes into decimals are very slow, considering that a multiple conversion from numbers to strings and backwards is needed. An own function is introduced.<br>
-https://en.wikipedia.org/wiki/Bitwise_operation#Bit_shifts<br>
+Since all in-built functions in matlab for converting bytes into decimals are very slow, considering that a multiple conversion from numbers to strings and backwards is needed. An own function is introduced. Since addition is the fastest possible operation it is used to calculate the value of each byte.<br>
+[Bit Shift](https://en.wikipedia.org/wiki/Bitwise_operation#Bit_shifts)<br>
 **``[ intval ] = b2d( x )``**<br>
 "Bitwise shifting summary operation to calculate the decimal value of a variable number of bits"<br>
 [ intval ] = b2d( x )<br>
