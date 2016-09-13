@@ -1,7 +1,7 @@
 # Matlab Functions
 
 
-http://de.mathworks.com/help/signal/ref/findpeaks.html<br>
+[findpeaks](http://de.mathworks.com/help/signal/ref/findpeaks.html)<br>
 **``[pks,locs,w,p] = findpeaks(data)``**<br>
 "Find Local Maxima"<br>
 <br>
@@ -24,35 +24,35 @@ Used arguments:<br>
 *'MinPeakProminence'* aka minimum height of a peak to be detected<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/mean.html<br>
+[mean](http://de.mathworks.com/help/matlab/ref/mean.html)<br>
 **``M = mean(A)``**<br>
 "Average or mean value of array"<br>
 M = mean(A)<br>
 Returns the mean of the elements of *A* along the first array dimension whose size does not equal 1.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/sum.html<br>
+[sum](http://de.mathworks.com/help/matlab/ref/sum.html)<br>
 **``S = sum(A)``**<br>
 "Sum of array elements"<br>
 S = sum(A)<br>
 Returns the sum of the elements of *A* along the first array dimension whose size does not equal 1.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/max.html<br>
+[max](http://de.mathworks.com/help/matlab/ref/max.html)<br>
 **``M = max(A)``**<br>
 "Largest elements in array"<br>
 M = max(A)<br>
 Returns the largest elements of A.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/min.html<br>
+[min](http://de.mathworks.com/help/matlab/ref/min.html)<br>
 **``M = min(A)``**<br>
 "Smallest elements in array"<br>
 M = min(A)<br>
 Returns the smallest elements of A, if *A* is a vector, then min(A) returns the smallest element of A.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/size.html<br>
+[size](http://de.mathworks.com/help/matlab/ref/size.html)<br>
 **``m = size(X,dim)``**<br>
 "Array dimensions"<br>
 d = size(X) <br>
@@ -62,28 +62,28 @@ Returns the sizes of each dimension of array X in a vector, d, with ndims(X) ele
 (_) = size(_,dim)<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/zeros.html<br>
+[zeros](http://de.mathworks.com/help/matlab/ref/zeros.html)<br>
 **``X = zeros(sz1,...,szN)``**<br>
 "Create array of all zeros"<br>
 X = zeros(sz1,...,szN) <br>
 Returns an sz1-by-...-by-szN array of zeros where sz1,...,szN indicate the size of each dimension. For example, zeros(2,3) returns a 2-by-3 matrix.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/sort.html<br>
+[sort](http://de.mathworks.com/help/matlab/ref/sort.html)<br>
 **``B = sort(A) ``**<br>
 "Sort array elements"<br>
 B = sort(A)<br>
 Sorts the elements of A in ascending order along the first array dimension whose size does not equal 1.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/find.html<br>
+[find](http://de.mathworks.com/help/matlab/ref/find.html)<br>
 **``k = find(X)``**<br>
 "Find indices and values of nonzero elements"<br>
 k = find(X) <br>
 Returns a vector containing the linear indices of each nonzero element in array *X*.<br>
 <br>
 <br>
-http://de.mathworks.com/help/matlab/ref/inf.html<br>
+[Inf](http://de.mathworks.com/help/matlab/ref/inf.html)<br>
 **``I = Inf``**<br>
 "Infinity"<br>
 Inf <br>
