@@ -1,0 +1,4 @@
+At startup availability of WAN is checked by pinging 'http://gmail.com', when available <br>``netflag = 1``<br> only if netflag is true a bugreport will be sent to iifsanalyzer@gmail.com, otherwise only a local file will be saved along with the dataset that can be read by [FSAdebug.mat](https://github.com/drgirasol/FSAnalyzer/wiki/FSAdebug)<br><br>
+
+### Procedure
+When an error occures that has no proper exception yet, the programm crashes and a bugreport is issued. The user can add a description and transmit the bugreport with, or without attached dataset. Depending on analyzed data the dataset filesize may vary between 200 kb and 800 kb per file loaded (exceptions may be larger).
